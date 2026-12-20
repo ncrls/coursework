@@ -1,0 +1,233 @@
+\section{Мартингальный метод решения}
+
+\begin{frame}
+    \frametitle{Мартингальный метод решения}
+    \begin{block}{Принцип инвариантности Донскера–Прохорова}
+        Пусть $X_1, X_2, \dots$ — н.о.р. случайные величины.
+        \pause
+        \[
+            \mathbb{E}X_1 = 0,\quad 0 < \mathbf{D}X_1 = \sigma^2 < \infty.
+        \]
+        \pause
+        Определим $S_0 = 0$, $S_k = \sum_{i=1}^k X_i$, $k \in \mathbb{N}$.
+        \pause
+        \[
+            Y_n(t) = \frac{S_{\lfloor nt \rfloor} + (nt - \lfloor nt \rfloor) X_{\lfloor nt \rfloor + 1}}{\sigma \sqrt{n}}, \quad t \in [0,1].
+        \]
+        \pause
+        Тогда при $n \to \infty$ в пространстве $C[0,1]$:
+        \[
+            Y_n \xrightarrow{D} W_t,
+        \]
+        где $W_t$ — стандартный винеровский процесс.
+    \end{block}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Мартингальный метод решения}
+    Если $\mathbb{E}X_1 = a \neq 0$, то:
+    \pause
+    \[
+        \hat{Y}_n(t) = \frac{(S_{\lfloor nt \rfloor} - \lfloor nt \rfloor a) + (nt - \lfloor nt \rfloor)(X_{\lfloor nt \rfloor + 1} - a)}{\sigma \sqrt{n}}.
+    \]
+    \pause
+    \[
+        \hat{Y}_n(t) = \frac{S_{\lfloor nt \rfloor} + (nt - \lfloor nt \rfloor) X_{\lfloor nt \rfloor + 1}}{\sigma \sqrt{n}} 
+        - \frac{\lfloor nt \rfloor + (nt - \lfloor nt \rfloor)}{\sqrt{n}}\cdot\frac{a}{\sigma}.
+    \]
+    \pause
+    \[
+        \hat{Y}_n(t) = Y_n(t) - \sqrt{n}\,\frac{a}{\sigma}\,t \xrightarrow{D} W_t.
+    \]
+    \pause
+    В силу выше описанного, можно попробовать приблизить процесс $Y_n(t)$ процессом $W_{t,\mu} = W_t + \mu t$, где $\mu = \sqrt{n}\,\frac{a}{\sigma}$.
+\end{frame}
+
+\begin{frame}
+    \frametitle{В чём плюсы?}
+    \pause
+    \begin{itemize}
+        \item $W_t$ — процесс с непрерывными траекториями.
+        \pause
+        \item $W_t$ — мартингал (независимые приращения):
+    \end{itemize}
+    \pause
+    \vspace{0.1 cm}
+    \[
+        \mathbb{E}(W_t \mid \mathcal{F}_{\le s}) = \mathbb{E}(W_s + (W_t - W_s) \mid \mathcal{F}_{\le s}) =
+    \]
+    \pause
+    \vspace{-0.5 cm}
+    \[
+        = \mathbb{E}(W_s \mid \mathcal{F}_{\le s}) + \mathbb{E}(W_{t-s} \mid \mathcal{F}_{\le s}) =
+    \]
+    \pause
+    \vspace{-0.5 cm}
+    \[
+        = W_s + 0 = W_s.
+    \]
+\end{frame}
+
+\begin{frame}
+    \frametitle{Мартингальный метод решения}
+    Запустим процесс $W_{t}^{\mu} = W_t + \mu t$.
+    \pause
+    \vspace{0.2 cm}
+    
+    Выставим границы $A$ и $-B$, $A, B > 0$.
+    \pause
+    \vspace{0.2 cm}
+    
+    $\tau$ — первый момент достижения границы.
+    \pause
+    \vspace{0.2 cm}
+    
+    $\tau_s = \min(s, \tau)$ — ограниченный марковский момент.
+    \pause
+    \vspace{0.2 cm}
+    
+    Тогда:
+    \[
+        \mathbb{E}W_{\tau_s}^{\mu} = A\,P(W_{\tau}^{\mu}=A) - B\,P(W_{\tau}^{\mu}=-B) + \mathbb{E}\bigl[W_{s}^{\mu}\,I(\tau > s)\bigr].
+    \]
+    \pause
+    \vspace{-0.5 cm}
+    \[
+        \mathbb{E}\bigl|W_{s}^{\mu}\bigr|I(\tau > s) \le \max(A,B)\,P(\tau > s) \xrightarrow[s\to+\infty]{} 0.
+    \]
+    \pause
+    \vspace{-0.5 cm}
+    \[
+        \mathbb{E}W_{\tau}^{\mu} = A\,p_A - B\,p_B = \mu\,\mathbb{E}\tau = \mathbb{E}W_{0,\mu}.
+    \]
+    \pause
+    \[
+        p_A + p_B = 1.
+    \]
+    \pause
+    \textbf{Проблема:} одного уравнения недостаточно.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Мартингальный метод решения}
+    Будем искать мартингал в виде $e^{u W_{t}^{\mu}}$.
+    \pause
+    \[
+        \mathbb{E}\bigl(e^{u W_{t}^{\mu}} \mid \mathcal{F}_{\le s}\bigr) 
+        = \mathbb{E}\bigl(e^{u W_{s}^{\mu}} e^{u (W_{t}^{\mu}- W_{s}^{\mu})} \mid \mathcal{F}_{\le s}\bigr)
+        = e^{u W_{s}^{\mu}} \,\mathbb{E} e^{u W_{t-s}^{\mu}}.
+    \]
+    \pause
+    Чтобы процесс был мартингалом, нужно $\mathbb{E} e^{u W_{t-s}^{\mu}} = 1$.
+    \pause
+    \vspace{0.2 cm}
+    
+    Для стандартного броуновского движения $\mathbb{E} e^{u W_t} = e^{\frac{1}{2}u^2 t}$.
+    \pause
+    \vspace{0.2 cm}
+    
+    Так как $W_{t}^{\mu} = W_t + \mu t$, то
+    \[
+        \mathbb{E} e^{u W_{t}^{\mu}} = e^{u\mu t + \frac{1}{2}u^2 t}.
+    \]
+    \pause
+    $\Rightarrow u\mu + \frac{1}{2}u^2 = 0$, откуда $u = 0$ или $u = -2\mu$.
+    \pause
+    \vspace{0.2 cm}
+    
+    Следовательно, $e^{-2\mu W_{t}^{\mu}}$ — мартингал.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Мартингальный метод решения}
+    Применяем теорему об остановке к мартингалу $e^{-2\mu W_{t}^{\mu}}$:
+    \pause
+    \[
+        \mathbb{E} e^{-2\mu W_{\tau}^{\mu}} = e^{-2\mu A} p_A + e^{2\mu B} p_B = 1.
+    \]
+    \pause
+    Вместе с $p_A + p_B = 1$ получаем систему:
+    \[
+        \begin{cases}
+            e^{-2\mu A} p_A + e^{2\mu B} p_B = 1,\\
+            p_A + p_B = 1.
+        \end{cases}
+    \]
+    \pause
+    Решение:
+    \[
+        p_A = \frac{1 - e^{2\mu B}}{e^{-2\mu A} - e^{2\mu B}},\qquad
+        p_B = \frac{e^{-2\mu A} - 1}{e^{-2\mu A} - e^{2\mu B}}.
+    \]
+\end{frame}
+
+\begin{frame}
+    \frametitle{Мартингальный метод решения}
+    В терминах броуновского движения задача проверки гипотез выглядит следующим образом:
+    \[
+        H_0: \mu = \mu_0 < 0, \qquad H_1: \mu = \mu_1 > 0.
+    \]
+    \pause
+    Вероятности ошибок:
+    \[
+        \alpha = P_{\mu_0}(W_{\tau}^{\mu_0}=A) = \frac{1 - e^{2\mu_0 B}}{e^{-2\mu_0 A} - e^{2\mu_0 B}},
+    \]
+    \pause
+    \[
+        \beta = P_{\mu_1}(W_{\tau}^{\mu_1}=-B) = \frac{e^{-2\mu_1 A} - 1}{e^{-2\mu_1 A} - e^{2\mu_1 B}}.
+    \]
+    \pause
+    Обращая эти зависимости, находим $A$, $B$ по заданным $\alpha$, $\beta$, $\mu_0$, $\mu_1$.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Мартингальный метод решения}
+    В исходной задаче:
+    \[
+        a_i = \mathbb{E}_{\theta_i} \ln\frac{f_1(X_1)}{f_0(X_1)}, \quad i = 0,1.
+    \]
+    \pause
+    При $H_0$ считаем, что $S_n/(\sqrt{n}\sigma_0) \approx W_t + \sqrt{n}\,\frac{a_0}{\sigma_0}\,t$ ($\mu_0 = \sqrt{n}\,a_0/\sigma_0$).
+    \pause
+    \vspace{0.2 cm}
+    
+    \textbf{Проблема:} границы $A$, $B$ зависят от $n$.
+    \pause
+    \vspace{0.2 cm}
+    
+    \textbf{Хитрость:} переопределим масштабированные границы.
+    \[
+        \tilde{A} = \sqrt{n}\sigma_0 A,\qquad \tilde{B} = \sqrt{n}\sigma_0 B.
+    \]
+    \pause
+    \vspace{-0.3 cm}
+    Тогда
+    \[
+        \alpha = \frac{1 - e^{2\mu_0(-B)}}{e^{-2\mu_0 A} - e^{2\mu_0(-B)}}
+        = \frac{1 - e^{-2\frac{a_0}{\sigma_0^2}\tilde{B}}}{e^{2\frac{a_0}{\sigma_0^2}\tilde{A}} - e^{-2\frac{a_0}{\sigma_0^2}\tilde{B}}}.
+    \]
+    \pause
+    Аналогично для $\beta$. 
+    
+    Величины $\tilde{A}$, $\tilde{B}$ зависят только от $\alpha$, $\beta$ и $a_0/\sigma_0^2$, $a_1/\sigma_0^2$, но не от $n$.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Мартингальный метод решения}
+    Таким образом,
+    \[
+        \tilde{A} = F_1^{-1}(\alpha,\beta),\qquad \tilde{B} = F_2^{-1}(\alpha,\beta),
+    \]
+    \pause
+    откуда
+    \[
+        A = \frac{\tilde{A}}{\sqrt{n}\,\sigma_0},\qquad B = \frac{\tilde{B}}{\sqrt{n}\,\sigma_0}.
+    \]
+    \pause
+    Условие остановки в исходных переменных:
+    \[
+        -B < \frac{S_n}{\sqrt{n}\sigma_0} < A \;\Longrightarrow\; -\tilde{B} < S_n < \tilde{A}.
+    \]
+    \pause
+    \textbf{Вывод:} границы $\tilde{A}$, $\tilde{B}$ вычисляются один раз по формулам для броуновского движения со сносом $\mu_i = a_i/\sigma_0^2$ и затем используются непосредственно для $S_n$.
+\end{frame}

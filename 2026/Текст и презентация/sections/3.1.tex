@@ -1,0 +1,71 @@
+\section{Сравнение методов}
+
+\begin{frame}{Сравнение методов}
+    \pause
+    \begin{table}
+        \centering
+        \begin{tabular}{p{0.45\textwidth} c c}
+            \toprule
+            \textbf{Критерий Вальда} & \multicolumn{2}{c}{\textbf{Мартингальный метод}} \\
+            \midrule
+            $\alpha = \dfrac{e^{B} - 1}{e^{A+B} - 1}$ 
+            & $\alpha = \dfrac{e^{2\mu_0 B} - 1}{e^{2\mu_0 (A+B)} - 1}$ 
+            & \\
+            \midrule
+            $\beta = \dfrac{e^{A} - 1}{e^{A+B} - 1}$ 
+            & $\beta = \dfrac{e^{2\mu_1 (A+B)} - e^{2\mu_1 B}}{e^{2\mu_1 (A+B)} - 1}$ \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    \pause
+    \vspace{0.2cm}
+    \centering
+    \footnotesize{Здесь $A>0$, $B>0$ — границы для логарифма отношения правдоподобий.}
+\end{frame}
+
+\begin{frame}{Моделирование}
+    \begin{center}
+        \fbox{\parbox[c][0.24\textheight][c]{0.50\linewidth}{\centering\small Место для графика}}
+        
+        \vspace{0.2cm}
+        {\footnotesize $X_i \sim \mathrm{Bern}(\theta)$, $\alpha = \beta = 0.01$}
+    \end{center}
+    \pause
+    \vspace{0.2cm}
+    Эмпирические ошибки: $\qquad \hat{\alpha} = 0.0148,\qquad \hat{\beta} = 0.0174. $
+\end{frame}
+
+\begin{frame}{Моделирование}
+
+    \begin{itemize}
+        \item При $X_i \sim N(\theta, \sigma^2)$ границы совпали с вальдовскими.
+        \pause
+        \item При $X_i \sim \mathrm{Exp}(\theta)$ границы стали больше.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Сравнение методов}
+    \textbf{Плюсы:}
+    \pause
+    \begin{itemize}
+        \item Может учитывать специфику задачи, делая границы чуть меньше вальдовских, если 
+        \[
+            \frac{a_i}{\sigma_0^2} > \frac{1}{2},\quad i = 0,1.
+        \]
+        \pause
+        \vspace{-0.5cm}
+        \item Совпадает с вальдовскими границами в некоторых случаях.
+    \end{itemize}
+    \pause
+    \vspace{0.3cm}
+    \textbf{Минусы:}
+    \pause
+    \begin{itemize}
+        \item Делает границы больше вальдовских, если 
+        \[
+            \frac{a_i}{\sigma_0^2} < \frac{1}{2},\quad i = 0,1.
+        \]
+        \pause
+        \item Там, где делает границы меньше, перестаёт контролировать вероятности ошибок I и II рода.
+    \end{itemize}
+\end{frame}

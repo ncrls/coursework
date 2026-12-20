@@ -1,0 +1,42 @@
+\section{Мартингалы с непрерывным временем}
+
+\begin{frame}
+    \frametitle{Мартингалы с непрерывным временем}
+    
+    \begin{block}{Определение (мартингал)}
+        \pause
+        Пусть:
+        \begin{itemize}
+            \item $X_t$ — процесс с непрерывными траекториями, $\mathbb{E}|X_t| < \infty$ для всех $t$;
+            \pause
+            \item $\mathcal{F}_{\le t}$ — фильтрация (набор вложенных $\sigma$-алгебр), согласованная с $X_t$ (т.е. $X_t$ $\mathcal{F}_{\le t}$-измерим).
+        \end{itemize}
+        \pause
+        Тогда $(X_t, \mathcal{F}_{\le t})$ называется \textbf{мартингалом}, если
+        \[
+            \mathbb{E}(X_t \mid \mathcal{F}_{\le s}) \stackrel{\text{п.н.}}{=} X_s \quad \text{для всех } t \ge s.
+        \]
+    \end{block}
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{Мартингалы с непрерывным временем}
+
+    \begin{block}{Определение (марковский момент)}
+        Момент $\tau$ называется \textbf{марковским}, если
+        \[
+            \{\tau \le t\} \in \mathcal{F}_{\le t} \quad \forall t.
+        \]
+    \end{block}
+    \pause
+    
+    \begin{block}{Теорема об остановке мартингала}
+        \pause
+        Если $\tau$ — ограниченный марковский момент, а $X_t$ — мартингал, то
+        \[
+            \mathbb{E}X_{\tau} = \mathbb{E}X_0.
+        \]
+    \end{block}
+    
+\end{frame}
