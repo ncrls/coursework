@@ -1,0 +1,117 @@
+\section{Последовательный критерий Вальда}
+
+\begin{frame}
+    \frametitle{Последовательный критерий отношения правдоподобий Вальда}
+    
+    \begin{block}{Постановка задачи}
+        \pause
+        Пусть $X_1, \dots, X_n \sim f_{\theta}$, $\theta \in \Theta$.
+        \pause
+        \[
+            H_0: \theta = \theta_0, \qquad H_1: \theta = \theta_1.
+        \]
+    \end{block}
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{Последовательный критерий отношения правдоподобий Вальда}
+    
+    Пусть $f_{\theta_0}(x) = f_0(x) > 0$, $f_{\theta_1}(x) = f_1(x) > 0$ для всех $x \in \mathbb{R}$.
+    \pause
+    \vspace{0.3cm}
+    
+    Рассмотрим случайное блуждание:
+    \[
+        S_0 = 0, \quad S_n = \sum_{i=1}^{n} Z_i, \quad 
+        Z_i = \ln\left(\frac{f_1(X_i)}{f_0(X_i)}\right), \quad n \in \mathbb{N}.
+    \]
+    \pause
+    \vspace{0.2cm}
+    
+    Тогда $S_n$ — логарифм отношения правдоподобий:
+    \[
+        S_n = \ln\left(\frac{L(\theta_1; X_1,\dots,X_n)}{L(\theta_0; X_1,\dots,X_n)}\right).
+    \]
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{Последовательный критерий отношения правдоподобий Вальда}
+    
+    \textbf{Свойства шага $Z_1$:}
+    \pause
+    
+    \begin{itemize}
+        \item По неравенству Йенсена при альтернативе $\theta_1$:
+        \[
+            \mathbb{E}_{\theta_1} Z_1 = -\,\mathbb{E}_{\theta_1} \ln\left(\frac{f_0(X_1)}{f_1(X_1)}\right) 
+            \ge -\,\ln\left(\int_{\mathbb{R}}\frac{f_0(x)}{f_1(x)}\,f_1(x)\,dx\right) = 0.
+        \]
+        \pause
+        
+        \item Аналогично при гипотезе $\theta_0$:
+        \[
+            \mathbb{E}_{\theta_0} Z_1 \le 0.
+        \]
+    \end{itemize}
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{Последовательный критерий отношения правдоподобий Вальда}
+    
+    Предположим, что:
+    \pause
+    \begin{itemize}
+        \item $\mathbb{E}_{\theta_j} Z_1 \neq 0$, $j = 0,1$;
+        \pause
+        \item $0 < \mathrm{D}_{\theta_j} Z_1 < \infty$, $j = 0,1$.
+    \end{itemize}
+    \pause
+    \vspace{0.3cm}
+    
+    Тогда для любых $\alpha', \beta' > 0$ с условием $\alpha' + \beta' < 1$ можно найти границы:
+    \pause
+    \[
+        A = \ln\left(\frac{1-\beta'}{\alpha'}\right) > 0, \qquad
+        -B = \ln\left(\frac{\alpha'}{1-\beta'}\right) < 0.
+    \]
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{Последовательный критерий отношения правдоподобий Вальда}
+    
+    Пусть $\tau$ — момент первого пересечения одной из границ.
+    \pause
+    \vspace{0.2cm}
+    
+    Обозначим реальные ошибки:
+    \[
+        \alpha = P_{\theta_0}(S_{\tau} > A), \qquad
+        \beta = P_{\theta_1}(S_{\tau} < B).
+    \]
+    \pause
+    \vspace{0.2cm}
+    
+    Тогда выполняются соотношения:
+    \begin{align*}
+        &\alpha \le \frac{\alpha'}{1 - \beta'}, \\
+        &\beta \le \frac{\beta'}{1 - \alpha'}, \\
+        \alpha &+ \beta \le \alpha' + \beta'.
+    \end{align*}
+    
+\end{frame}
+
+\begin{frame}
+    \frametitle{Критерий отношения правдоподобий Вальда}
+    
+    \begin{center}
+        \includegraphics[width=0.7\textwidth]{pic1.png}
+        
+        \vspace{0.3cm}
+        {\footnotesize Пример работы критерия при гипотезе $H_0$}
+    \end{center}
+    
+\end{frame}

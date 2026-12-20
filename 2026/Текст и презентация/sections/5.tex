@@ -1,0 +1,84 @@
+\section{Проблемы}
+
+\begin{frame}
+    \frametitle{В чём ошибка?}
+    \pause
+    
+    Вектор $(S_{1n}, S_{2n}) = \left(\sum_{i=1}^{n} \ln\left(\frac{f_1(X_i)}{f_0(X_i)}\right), \sum_{i=1}^{n} \ln\left(\frac{f_2(X_i)}{f_0(X_i)}\right)\right)$ имеет 
+    \vspace{0.1 cm}
+    
+    \textbf{зависимые координаты}.
+    \pause
+    \vspace{0.2cm}
+    
+    \textbf{Решение:}
+    \begin{itemize}
+        \item Найдём матрицу ковариаций.
+        \pause
+        \item Перейдём в базис, где величины некоррелированы.
+        \pause
+        \item В пределе получим независимые винеровские процессы.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Пример}
+    
+    Пусть $X_i \sim N(\theta, \sigma^2)$. \pause Тогда при $j = 1, 2$:
+    \[
+        Z_{j1} = \ln\left(\frac{f_j(X_1)}{f_0(X_1)}\right) 
+        = \frac{\theta_j - \theta_0}{\sigma^2}(X_1 - \theta_0) 
+        - \frac{(\theta_j - \theta_0)^2}{2\sigma^2}.
+    \]
+    \pause
+    
+    \textbf{Следствие:} вектор $(Z_{11}, Z_{21})$ лежит на некоторой прямой.
+    \pause
+    
+    Тогда его распределение сингулярно, а матрица ковариаций вырождена.
+    \pause
+    
+    То же самое верно, например, для любого представителя \textbf{экспоненциального семейства} распределений, где $\theta$ --- натуральный параметр.
+\end{frame}
+
+\begin{frame}{Примеры, когда все плохо}
+    \only<1>{
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{img/pic5.png}
+        \caption{$X_i \sim N(\theta, \sigma^2)$}
+    \end{figure}
+    }
+    \only<2>{
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{img/pic6.png}
+        \caption{$X_i \sim Bern(\theta)$}
+    \end{figure}
+    }
+
+\end{frame}
+
+\begin{frame}{Пример, когда все (должно быть) хорошо}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/pic7.png}
+    \caption{$X_i \sim Weibull(\theta, \lambda)$}
+\end{figure}
+    
+\end{frame}
+
+%\begin{frame}
+%    \frametitle{Предложения по решению}
+    
+%    Построить на прямой, где лежит $(S_{1n}, S_{2n})$, доверительные интервалы или границы для разных $\theta$, которые можно будет контролировать.
+%    \pause
+    
+%    \begin{center}
+%        (возможно, иллюстрация)
+%    \end{center}
+%    \pause
+    
+%    \textit{Примечание:} этот подход пока не реализован и не проработан детально.
+%\end{frame}

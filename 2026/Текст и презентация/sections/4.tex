@@ -1,0 +1,361 @@
+\section{Обобщение задачи}
+
+\begin{frame}
+    
+    \begin{block}{Обобщение задачи}
+        \pause
+        Пусть $X_1, \dots, X_n \sim f_{\theta}, \quad \theta \in \Theta$.
+        \pause
+        
+        \begin{align*}
+            & H_0 \colon \theta = \theta_0, \\
+            & \alt<4-> { \xcancel{H_1 \colon \theta \in (\theta_1, \theta_2)} }
+                    { H_1 \colon \theta \in (\theta_1, \theta_2) }
+        \end{align*}
+        \vspace{-0.7 cm}
+        \onslide<4->{
+            \begin{align*}
+                H_1 &\colon \theta = \theta_1, \\
+                H_2 &\colon \theta = \theta_2.
+            \end{align*}
+        }
+    \end{block}
+    
+    \vspace{0.2cm}
+    \onslide<5->{
+        Мы хотим знать, когда скорее верна $H_1$, а когда --- $H_2$.
+    }
+    
+\end{frame}
+
+\section{Наброски решения}
+
+\begin{frame}
+    \frametitle{Решение}
+    
+    Запустим два случайных блуждания одновременно:
+    \pause
+    \begin{itemize}
+        \item $S_{10} = 0,\quad S_{1n} = \sum_{i=1}^{n} Z_{1i}$, где $Z_{1i} = \ln\left(\frac{f_1(X_i)}{f_0(X_i)}\right)$.
+        \pause
+        \item $S_{20} = 0,\quad S_{2n} = \sum_{i=1}^{n} Z_{2i}$, где $Z_{2i} = \ln\left(\frac{f_2(X_i)}{f_0(X_i)}\right)$.
+    \end{itemize}
+    \pause
+    \vspace{0.5cm}
+    
+    При гипотезе получим $(S_{1n}, S_{2n})$ --- двумерное случайное блуждание со сдвигом 
+    \[
+        \vec{\mu} = (n\mu_1, n\mu_2) = \bigl(n\,\mathbb{E}_{\theta_0} Z_{11},\; n\,\mathbb{E}_{\theta_0} Z_{21}\bigr).
+    \]
+    \pause
+    
+    Сложность заключается в поиске границ на плоскости, аналогичных одномерной задаче, и в контролировании уже трёх вероятностей ошибок.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Решение}
+
+    \textbf{При гипотезе $\theta_0$:}
+    \[
+        \mathbb{E}_{\theta_0} Z_{j1} = \mathbb{E}_{\theta_0} \ln\left(\frac{f_j(X_i)}{f_0(X_i)}\right) \le 0,\quad j = 0,1.
+    \]
+    \pause
+    \vspace{-0.3 cm}
+    
+    \textbf{При альтернативе $\theta_1$:}
+    \vspace{-0.3 cm}
+    \[
+        \mathbb{E}_{\theta_1} Z_{11} = \mathbb{E}_{\theta_1} \ln\left(\frac{f_1(X_i)}{f_0(X_i)}\right) \ge 0.
+    \]
+    \pause
+    \vspace{-0.3 cm}
+    \[
+        \mathbb{E}_{\theta_1} Z_{21} = \mathbb{E}_{\theta_1} \ln\left(\frac{f_2(X_i)}{f_0(X_i)}\right)
+        = \mathbb{E}_{\theta_1} \ln\left(\frac{f_2(X_i)}{f_1(X_i)}\right) + \mathbb{E}_{\theta_1} \ln\left(\frac{f_1(X_i)}{f_0(X_i)}\right) \text{ -- ?}
+    \]
+    \pause
+    
+    \textbf{При альтернативе $\theta_2$ аналогично:}
+    \[
+        \mathbb{E}_{\theta_2} Z_{21} = \mathbb{E}_{\theta_2} \ln\left(\frac{f_2(X_i)}{f_0(X_i)}\right) \ge 0,\qquad
+        \mathbb{E}_{\theta_2} Z_{11} \text{ -- ?}
+    \]
+    % (нарисовать картинку с направлением вектора средних)
+\end{frame}
+
+\begin{frame}{Решение}
+
+    Для начала рассмотрим процесс
+    \vspace{0.1 cm}
+    
+    $(W_{1,t}^{\mu_1}, W_{2,t}^{\mu_2}) = (W_{1,t}+t\mu_1,\; W_{2,t}+t\mu_2)$, где
+    \pause
+    \vspace{0.1 cm}
+    
+    $W_{1,t}$ и $W_{2,t}$ - независимы, $ \mu_j < 0, \> j = 1, 2$ при $H_0$
+    \pause
+    \vspace{0.2 cm}
+    
+    Рассмотрим следующие границы:
+    \begin{center}
+        \includegraphics[width=0.45\linewidth]{img/pic3.png}
+    \end{center}
+    
+\end{frame}
+
+\begin{frame}{Решение}
+
+    \textbf{Задача:} найти вероятность $p$ пересечь границу $\mu_1 x_1 + \mu_2 x_2 = C$.
+    \pause
+    \vspace{0.2cm}
+    
+    \textbf{Решение:}
+    Рассмотрим процесс:
+    \vspace{-0.2 cm}
+    \begin{align*}
+        M_t = \exp\left( c_1 W_{1,t}^{\mu} + c_2 W_{2,t} + u t \right).
+    \end{align*}
+    \pause
+    \vspace{-0.5 cm}
+    
+    \textbf{Условие:} $\mathbf{E}M_t = 1$. \pause
+    \vspace{0.2 cm}
+    
+    Так как $W_{1,t}$ и $W_{2,t}$ - независимы:
+    \vspace{-0.3cm}
+    \begin{align*}
+        \mathbf{E}M_t &= \mathbf{E}\exp\left(c_1 W_{1,t} + c_1 \mu t + c_2 W_{2,t} + u t\right) \\
+        \onslide<3->{ &= \exp\left(\frac{1}{2}(c_1^2 + c_2^2)t + c_1 \mu t + u t\right). }
+    \end{align*}
+    \pause
+    \vspace{-0.2 cm}
+    
+    \onslide<4->{
+        Следовательно,
+        \vspace{-0.3cm}
+        \begin{align*}
+            u = -\frac{1}{2}\left(c_1^2 + c_2^2 + 2c_1\mu\right) = -\frac{1}{2}\left((c_1+\mu)^2 + c_2^2 - \mu^2\right).
+        \end{align*}
+    }
+    
+    
+\end{frame}
+
+\begin{comment}
+
+
+\begin{frame}{Решение}
+
+    \textbf{Задача:} найти вероятность $p$ пересечь границу $\mu_1 x_1 + \mu_2 x_2 = C$.
+    \pause
+    \vspace{0.3cm}
+    
+    \textbf{Решение:}
+    Заметим, что двумерное броуновское движение инвариантно относительно ортогональных преобразований. \pause 
+    
+    Применим поворот системы координат так, чтобы вектор сдвига $\vec{\mu}$ был сонаправлен с осью абсцисс. 
+    \pause
+    
+    Тогда в новом базисе:
+    \begin{itemize}
+        \item Процесс имеет вид $(W_{1,t}^{\mu}, W_{2,t}) = (W_{1,t} + \mu t, W_{2,t})$, где $\mu = \|\vec{\mu}\|$, а $W_{1,t}, W_{2,t}$ --- независимые стандартные броуновские движения.
+        \pause
+        \item Исходная граница $\langle \vec{\mu}, \vec{x} \rangle = C$ переходит в прямую $x_1 = \hat{C}$, где $\hat{C} = \frac{C}{\mu}$.
+    \end{itemize}
+    \pause
+    
+    Остальные границы перейдут в $x_2 = \hat{C}$ и $x_2 = -\hat{C}$.
+    \pause
+
+        
+    Пусть $T$ --- момент первого достижения границы области. Надо найти вероятность $p$ достижения границы $x_1 = \hat{C}$ раньше, чем $x_2 = \pm \hat{C}$.
+\end{frame}
+
+\begin{frame}{Решение}
+    Рассмотрим процесс:
+    \vspace{-0.2 cm}
+    \begin{align*}
+        M_t = \exp\left( c_1 W_{1,t}^{\mu} + c_2 W_{2,t} + u t \right).
+    \end{align*}
+    \pause
+    \vspace{-0.5 cm}
+    
+    Для того чтобы $M_t$ был мартингалом, необходимо выполнение условия $\mathbf{E}M_t = 1$. \pause
+    
+    Вычислим математическое ожидание, используя независимость компонент:
+    \vspace{-0.3cm}
+    \begin{align*}
+        \mathbf{E}M_t &= \mathbf{E}\exp\left(c_1 W_{1,t} + c_1 \mu t + c_2 W_{2,t} + u t\right) \\
+        \onslide<3->{ &= \exp\left(\frac{1}{2}(c_1^2 + c_2^2)t + c_1 \mu t + u t\right). }
+    \end{align*}
+    
+    \onslide<4->{
+        Следовательно, параметр $u$ должен удовлетворять условию:
+        \vspace{-0.3cm}
+        \begin{align*}
+            u = -\frac{1}{2}\left(c_1^2 + c_2^2 + 2c_1\mu\right) = -\frac{1}{2}\left((c_1+\mu)^2 + c_2^2 - \mu^2\right).
+        \end{align*}
+    }
+\end{frame}
+
+\begin{frame}{Решение}
+    Пусть $T_s = \min(s, T)$ --- ограниченный марковский момент. По теореме об остановке $\mathbf{E}M_{T_s} = \mathbf{E}M_0 = 1$.
+    \pause
+    
+    Поскольку до момента $T$ процесс не покидает область, выполняются условия:
+    \vspace{-0.5cm}
+    \begin{align*}
+        W_{1, T_s}^{\mu} \le \hat{C}, \quad W_{2, T_s} \in [-\hat{C}, \hat{C}].
+    \end{align*}
+    \pause
+    
+    Далее мы будем искать решение при $u = 0$, $c_1 > 0$ и чисто мнимом $c_2 = i\lambda$ ($\lambda \in \mathbb{R}$). В этом случае модуль мартингала детерминированно ограничен:
+    \vspace{-0.5cm}
+    \begin{align*}
+        |M_{T_s}| = |\exp(c_1 W_{1, T_s}^{\mu} + i\lambda W_{2, T_s})| = \exp(c_1 W_{1, T_s}^{\mu}) \le e^{c_1 \hat{C}}.
+    \end{align*}
+    \pause
+    
+    Поскольку мартингал мажорируется интегрируемой константой $e^{c_1 \hat{C}}$, не зависящей от $s$, по теореме Лебега о мажорируемой сходимости мы можем перейти к пределу:
+    \vspace{-0.5cm}
+    \begin{align*}
+        \mathbf{E}M_T = \lim_{s \to \infty} \mathbf{E}M_{T_s} = 1.
+    \end{align*}
+\end{frame}
+
+
+\begin{frame}{Решение}
+    Обозначим границы области: (1) --- $x_1 = \hat{C}$, (2) --- $x_2 = \hat{C}$, (3) --- $x_2 = -\hat{C}$.
+    В силу симметрии процесса по оси $x_2$, вероятности попадания на (2) и (3) равны $\frac{1-p}{2}$.
+    \pause
+
+    Разобьем математическое ожидание $\mathbf{E}M_T = 1$:
+    \vspace{-0.2cm}
+    \begin{align*}
+        1 = {} & p \, \mathbf{E}\big[ M_T \mid  (1) \big] + \frac{1-p}{2} \mathbf{E}\big[ M_T \mid (2) \big] + \frac{1-p}{2} \mathbf{E}\big[ M_T \mid (3) \big].
+    \end{align*}
+    \pause
+    \vspace{-0.3 cm}
+    
+    Подставляя значения процесса на соответствующих границах:
+    \vspace{-0.2cm}
+    \begin{align*}
+        1 &= {} p \, e^{c_1 \hat{C}} \mathbf{E}\big[ e^{c_2 W_{2,T} + u T} \mid (1) \big] + \\
+        &+ \frac{1-p}{2} e^{c_2 \hat{C}} \mathbf{E}\big[ e^{c_1 W_{1,T}^{\mu} + u T} \mid (2) \big] + \frac{1-p}{2} e^{-c_2 \hat{C}} \mathbf{E}\big[ e^{c_1 W_{1,T}^{\mu} + u T} \mid (3) \big].
+    \end{align*}
+    \pause
+    \vspace{-0.3cm}
+    
+    Группируя слагаемые для (2) и (3), получаем гиперболический косинус:
+    \vspace{-0.3cm}
+    \begin{align*}
+        1 = p \, e^{c_1 \hat{C}} \mathbf{E}\big[ e^{c_2 W_{2,T} + u T} \mid (1) \big] + (1-p) \cosh(c_2 \hat{C}) \mathbf{E}\big[ e^{c_1 W_{1,T}^{\mu} + u T} \mid (2) \big].
+    \end{align*}
+\end{frame}
+
+\begin{frame}{Решение}
+    Для того чтобы исключить неизвестное ожидание на границах (2) и (3), положим $u = 0$ и $\cosh(c_2 \hat{C}) = 0$.
+    \pause
+
+    Корни уравнения $\cosh(c_2 \hat{C}) = 0$:
+    \vspace{-0.2cm}
+    \begin{align*}
+        c_{2,k} = i \frac{\pi (2k+1)}{2\hat{C}} = i \frac{\lambda_k}{\hat{C}}, \quad \text{где } \lambda_k = \frac{\pi (2k+1)}{2}, \quad k \in \mathbb{Z}.
+    \end{align*}
+    \pause
+    \vspace{-0.3cm}
+    
+    Из условия $u = -\frac{1}{2}\left((c_1 + \mu)^2 + c_{2,k}^2 - \mu^2\right) = 0$ получаем:
+    \vspace{-0.5cm}
+    \begin{align*}
+        (c_1 + \mu)^2 = \mu^2 - c_{2,k}^2 = \mu^2 + \frac{\lambda_k^2}{c^2}.
+    \end{align*}
+    \pause
+    \vspace{-0.4 cm}
+    
+    Выбираем корень $c_{1,k} > 0$, чтобы выполнялось условие мажорируемости (ограниченности):
+    \vspace{-0.3cm}
+    
+    \begin{align*}
+        c_{1,k} = \sqrt{\mu^2 + \frac{\lambda_k^2}{\hat{C}^2}} - \mu = \frac{1}{\hat{C}}\sqrt{(\mu \hat{C})^2 + \lambda_k^2} - \mu.
+    \end{align*}
+\end{frame}
+
+\begin{frame}{Решение}
+    Подставим выбранные $c_{1,k}$, $c_{2,k}$ и $u=0$ в уравнение $\mathbf{E}M_T = 1$:
+    \vspace{-0.1 cm}
+    \begin{align*}
+        e^{-c_{1,k} \hat{C}} = p \, \mathbf{E}\Big[ e^{i \frac{\lambda_k}{\hat{C}} W_{2,T}} \mid (1) \Big].
+    \end{align*}
+    \pause
+    
+    Поскольку распределение $W_{2,T}$ на границе (1) симметрично относительно нуля, математическое ожидание синуса обнуляется:
+    \vspace{-0.3cm}
+    \begin{align*}
+        e^{-c_{1,k} \hat{C}} = p \, \mathbf{E}\Big[ \cos\Big(\frac{\lambda_k}{\hat{C}} W_{2,T}\Big) \mid (1) \Big], \quad k \in \mathbb{N}_0.
+    \end{align*}
+    \pause
+    
+    Разложим константу $1$ в ряд Фурье по косинусам на отрезке $[-\hat{C}, \hat{C}]$:
+    \vspace{-0.3 cm}
+    \begin{align*}
+        1 = \sum_{k=0}^{\infty} a_k \cos\Big(\frac{\lambda_k}{\hat{C}} x\Big), \quad a_k = \frac{1}{\hat{C}} \int_{-\hat{C}}^{\hat{C}} \cos\Big(\frac{\lambda_k x}{\hat{C}}\Big) \, dx = \frac{4(-1)^k}{\pi(2k+1)}.
+    \end{align*}
+    
+\end{frame}
+
+\begin{frame}{Решение}
+    
+    Беря математическое ожидание от ряда, получаем финальный ответ:
+    \vspace{-0.3 cm}
+    \begin{align*}
+        p &= \sum_{k=0}^{\infty} a_k e^{-c_{1,k} \hat{C}} = \frac{4}{\pi} \sum_{k=0}^{\infty} \frac{(-1)^k}{2k+1} \exp\left( \mu \hat{C} - \sqrt{(\mu \hat{C})^2 + \frac{\pi^2(2k+1)^2}{4}} \right) = \\
+        &= \frac{4}{\pi} \sum_{n=1}^{\infty} \frac{(-1)^n}{2n+1}\,
+        \exp\!\left( -\frac{\bigl(\frac{\pi(2n+1)}{2}\bigr)^2}
+        {C + \sqrt{C^2 + \bigl(\frac{\pi(2n+1)}{2}\bigr)^2}} \right).
+    \end{align*}
+\end{frame}
+
+\end{comment}
+
+\begin{frame}
+    \frametitle{Решение}
+    \textbf{Ответ:}
+    \[
+        p = p(C) = \frac{4}{\pi} \sum_{n=1}^{\infty} \frac{(-1)^n}{2n+1}\,
+        \exp\!\left( -\frac{\bigl(\frac{\pi(2n+1)}{2}\bigr)^2}
+        {C + \sqrt{C^2 + \bigl(\frac{\pi(2n+1)}{2}\bigr)^2}} \right)
+    \]
+    \pause
+    \vspace{-0.2cm}
+
+    \begin{center}
+        \includegraphics[width=0.5\linewidth]{img/pic4.png}
+    
+        \vspace{0.2cm}
+        {\footnotesize График функции $p(C)$}
+    \end{center}
+    
+\end{frame}
+
+\begin{frame}{Решение}
+
+    \textbf{При гипотезе $\theta_0$} считаем, что:
+    \[
+    \frac{S_{jn}}{\sqrt{n}\sigma_{0j}} \approx W_{j,t}+\sqrt{n}\frac{a_{0j}}{\sigma_{0j}} t \quad \text{, где } \sigma_{0j}^2 = \mathbf{D}_{\theta_0} Z_{j1} \text{ , } \> a_{0j} = \mathbb{E}_{\theta_0} Z_{j1} \text{ , } \> j = 1,2
+    \]
+    \pause
+    \vspace{-0.3 cm}
+    
+    Тогда 
+    \[\hat{\mu}_j = \sqrt{n}\frac{a_{0j}}{\sigma_{0j}} \Rightarrow\] \pause
+    \vspace{-0.3 cm}
+
+    \[
+    C = \hat{\mu}_1 \bigl( \frac{S_{1n}}{\sqrt{n}\sigma_{01}} \bigr) + \hat{\mu}_2 \bigl( \frac{S_{2n}}{\sqrt{n}\sigma_{02}} \bigr) = \frac{a_{01}}{\sigma_{01}^2}S_{1n} + \frac{a_{02}}{\sigma_{02}^2}S_{2n}
+    \]
+    \pause
+
+    Следовательно, снова достаточно посчитать для $\mu_j = \frac{a_{0j}}{\sigma_{0j}^2}, j = 1,2$
+    
+\end{frame}
